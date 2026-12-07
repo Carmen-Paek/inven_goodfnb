@@ -315,6 +315,7 @@ function show(view) {
   $(`#view-${view}`).classList.remove("hidden");
   document.querySelectorAll("#tabs button").forEach((b) => b.classList.toggle("active", b.dataset.view === view));
   if (view === "history") renderHistory();
+  if (view === "consign") window.Consign?.show();
 }
 
 /* ---------- 재고현황 ---------- */
@@ -556,8 +557,8 @@ function exportMovements() {
 /* ---------- 상품 ---------- */
 function renderProducts() {
   const cnt = new Map(); state.lots.forEach((l) => { const c = cnt.get(l.product_code) || { n: 0, q: 0 }; if (l.qty) { c.n++; c.q += l.qty; } cnt.set(l.product_code, c); });
-  $("#productTable").innerHTML = `<thead><tr><th>부모코드</th><th>관리명</th><th>정식 품목명</th><th class="num">박스입수</th><th class="num">보유 자식코드</th><th class="num">재고(박스)</th></tr></thead><tbody>` +
-    state.products.map((p) => `<tr><td><span class="g-code">${esc(p.product_code)}</span></td><td class="strong">${esc(p.name)}</td><td class="small">${esc(p.full_name)}</td><td class="num">${fmt(p.box_qty)}</td>
+  $("#productTable").innerHTML = `<thead><tr><th>부모코드</th><th>관리명</th><th>정식 품목명</th><th class="num">박스입수</th><th>위탁 기준상품</th><th class="num">보유 자식코드</th><th class="num">재고(박스)</th></tr></thead><tbody>` +
+    state.products.map((p) => `<tr><td><span class="g-code">${esc(p.product_code)}</span></td><td class="strong">${esc(p.name)}</td><td class="small">${esc(p.full_name)}</td><td class="num">${fmt(p.box_qty)}</td><td class="small">${esc(p.base_code || "")}</td>
       <td class="num">${fmt(cnt.get(p.product_code)?.n || 0)}</td><td class="num">${fmt(cnt.get(p.product_code)?.q || 0)}</td></tr>`).join("") + "</tbody>";
 }
 async function onAddProduct(e) {
@@ -660,5 +661,11 @@ async function boot() {
 }
 
 window.__inv = { parseDate, planUpload, detectHeader, extractRows }; // 테스트용
+
+// 로컬푸드 위탁재고 모듈(consign.js) 연결
+window.Consign?.install({
+  LocalApi, SupaApi, getApi: () => api, state, refresh, show, toast, esc, fmt, todayStr,
+  status, dday, statusChip, lotHtml, sha256, downloadXlsx, cfg: CFG,
+});
 boot().catch((e) => toast(e.message, true));
 })();

@@ -20,6 +20,7 @@
       <button data-view="stock" class="active">재고현황</button>
       <button data-view="upload">엑셀 업로드</button>
       <button data-view="history">입출고 이력</button>
+      <button data-view="consign">로컬푸드 위탁</button>
       <button data-view="products">상품 마스터</button>
     </nav>
     <button class="btn sm ghost" id="btnGuide">사용 방법</button>
@@ -175,6 +176,11 @@
       </div>
     </section>
 
+    <!-- 로컬푸드 위탁재고 (consign.js) -->
+    <section id="view-consign" class="view hidden">
+      <div id="consignRoot"><div class="card empty">불러오는 중…</div></div>
+    </section>
+
     <!-- 상품 -->
     <section id="view-products" class="view hidden">
       <div class="card">
@@ -196,6 +202,7 @@
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
   <script src="config.js"></script>
   <script src="data/seed.js"></script>
+  <script src="consign.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

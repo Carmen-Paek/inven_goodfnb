@@ -283,3 +283,28 @@ table.grid { width: 100%; border-collapse: collapse; font-size: 14px; }
 #btnGuide.on { background: var(--accent-soft); color: var(--accent); }
 @media (max-width: 1100px) { .steps { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 600px) { .steps { grid-template-columns: 1fr; } .guide-code { font-size: 13px; } }
+
+/* ---------- 로컬푸드 위탁재고 (consign.js) ---------- */
+.c-head { padding: 14px 18px; }
+.c-head .seg { margin-bottom: 0; flex-wrap: wrap; }
+.seg.sub button { padding: 8px 14px; font-size: 14px; }
+.c-g-head { cursor: default; }
+.c-note, .c-bad { border-radius: var(--radius); border: 1px solid #efd9a6; padding: 10px 16px; }
+.c-bad { background: var(--red-soft); color: var(--red); border-color: #f3c6c0; }
+.card.flush .c-note, .card.flush .c-bad { border-radius: 0; border-left: 0; border-right: 0; }
+.c-pad { padding: 4px 22px 18px; }
+.c-form { margin: 6px 0 12px; }
+.c-form label { display: flex; align-items: center; gap: 6px; }
+.grid tr.c-total td { font-weight: 700; border-top: 2px solid var(--accent); }
+.lots td.qty.minus, .g-total b.minus { color: var(--red); }
+@media (max-width: 760px) {
+  .c-head .row { flex-direction: column; align-items: stretch; }
+  .seg.sub { overflow-x: auto; flex-wrap: nowrap; }
+  .seg.sub button { white-space: nowrap; }
+}
+#view-consign .kpis { grid-template-columns: repeat(4, 1fr); }
+#view-consign .grid th, #view-consign .grid td:not(.small) { white-space: nowrap; }
+#view-consign .grid td.small { min-width: 180px; }
+@media (max-width: 760px) { #view-consign .kpis { grid-template-columns: 1fr 1fr; } }
+.c-head .seg { display: flex; max-width: 100%; overflow-x: auto; flex-wrap: nowrap; }
+.c-head .seg button { white-space: nowrap; }
