@@ -202,7 +202,7 @@ function renderNeed() {
     html += `<tr class="c-total"><td></td><td colspan="2"><b>${A.esc(BASE_NAME[k] || (k === "ZZ" ? "기타" : k))}</b> <span class="muted small">기준상품 합계 (포)</span></td>
       <td class="num">${A.fmt(uEa)}</td><td class="num">${iEa ? A.fmt(iEa) : ""}</td><td></td><td class="num">${A.fmt(ea((r) => r.out))}</td><td class="num">${A.fmt(Math.round(dEa))}</td>
       <td class="num"><b>${dEa ? dayTxt(uEa / dEa) : "–"}</b></td><td class="num">${dEa ? dayTxt((uEa + iEa) / dEa) : "–"}</td><td></td><td></td></tr>`;
-    for (const r of vis.sort((a, b) => (a.coverAll ?? 1e9) - (b.coverAll ?? 1e9))) {
+    for (const r of vis.sort((a, b) => a.ea - b.ea || a.code.localeCompare(b.code))) {   // 박스입수 20 → 40 → 80 순
       const [cls, lbl] = ST_CHIP[r.st];
       html += `<tr><td><input type="checkbox" data-osel="${A.esc(r.code)}" ${O.sel.has(r.code) ? "checked" : ""} /></td>
         <td class="small">${A.esc(r.code)}</td><td class="strong">${A.esc(r.p.name)}${r.soon ? ` <span class="chip alert">임박 ${A.fmt(r.soon)}</span>` : ""}</td>
