@@ -303,6 +303,7 @@ const state = { products: [], lots: [], view: "stock", kind: "out", file: null, 
 let api;
 
 async function refresh() {
+  window.Order?.invalidate();
   const d = await api.load();
   state.products = d.products; state.lots = d.lots;
   renderStock(); renderProducts();
@@ -316,7 +317,11 @@ function show(view) {
   document.querySelectorAll("#tabs button").forEach((b) => b.classList.toggle("active", b.dataset.view === view));
   if (view === "history") renderHistory();
   if (view === "consign") window.Consign?.show();
+  if (view === "order") window.Order?.show();
+  if (view !== "login") try { window.history.replaceState(null, "", view === "stock" ? location.pathname : "#" + view); } catch { /* 무시 */ }
 }
+/** 주소 끝 #order 처럼 화면을 지정해 열기 (업무관리 메뉴 바로가기용) */
+const startView = () => { const v = location.hash.slice(1); return ["stock", "upload", "history", "consign", "order", "products"].includes(v) ? v : "stock"; };
 
 /* ---------- 재고현황 ---------- */
 function renderStock() {
@@ -639,7 +644,7 @@ async function boot() {
     $("#modeBanner").classList.remove("hidden");
     $("#btnReset").addEventListener("click", async () => { if (confirm("데모 데이터를 처음 상태(9/7 실사)로 되돌립니다.")) { await api.reset(); await refresh(); toast("초기화 완료"); } });
     $("#session").innerHTML = `<span class="badge warn">데모</span>`;
-    await refresh(); show("stock");
+    await refresh(); show(startView());
     return;
   }
   await loadScript("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2");
@@ -650,7 +655,7 @@ async function boot() {
     $("#tabs").classList.remove("hidden"); $("#btnGuide").classList.remove("hidden");
     $("#session").innerHTML = `<span>${esc(s.user.email)}</span><button class="btn sm ghost" id="btnLogout">로그아웃</button>`;
     $("#btnLogout").addEventListener("click", async () => { await api.signOut(); enter(); });
-    await refresh(); show("stock");
+    await refresh(); show(startView());
   };
   $("#loginForm").addEventListener("submit", async (e) => {
     e.preventDefault();
@@ -667,5 +672,7 @@ window.Consign?.install({
   LocalApi, SupaApi, getApi: () => api, state, refresh, show, toast, esc, fmt, todayStr,
   status, dday, statusChip, lotHtml, sha256, downloadXlsx, cfg: CFG,
 });
+// 발주 · 생산요청 모듈(order.js) 연결
+window.Order?.install({ getApi: () => api, state, toast, esc, fmt, todayStr, status, downloadXlsx });
 boot().catch((e) => toast(e.message, true));
 })();
