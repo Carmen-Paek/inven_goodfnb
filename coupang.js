@@ -83,9 +83,15 @@ async function readFiles(fileList) {
   for (const b of bufs) { try { const po = parsePO(b.buf); if (po) pos.push(po); } catch (e) { console.warn(b.name, e); } }
   return pos;
 }
+function fixRef(ws) { // 일부 다운로드 파일은 시트 범위(!ref)가 1행으로 잘못 기록됨 → 실제 셀로 다시 계산
+  let r = 0, c = 0;
+  for (const k of Object.keys(ws)) { if (k[0] === "!") continue; const a = XLSX.utils.decode_cell(k); if (a.r > r) r = a.r; if (a.c > c) c = a.c; }
+  ws["!ref"] = XLSX.utils.encode_range({ s: { r: 0, c: 0 }, e: { r, c } });
+  return ws;
+}
 function parsePO(buf) {
   const wb = XLSX.read(buf, { type: "array" });
-  const ws = wb.Sheets[wb.SheetNames[0]];
+  const ws = fixRef(wb.Sheets[wb.SheetNames[0]]);
   const aoa = XLSX.utils.sheet_to_json(ws, { header: 1, raw: false, defval: "" });
   const flat = (r) => (r || []).map((x) => String(x ?? "").trim()).filter((x) => x !== "");
   let poNo = "", center = "", addr = "", inDate = "";
@@ -166,11 +172,11 @@ function lotStock(prod, exp) { return A.state.lots.find((l) => l.product_code ==
 function groupMsgs(g) {
   const m = [];
   if (groupDone(g)) return [["ok", "차감 완료"]];
-  if (!g.lot) m.push(["error", "납품 가능 로트 없음"]);
+  if (!g.lot) m.push(["warn", "납품 가능 로트 없음 → 조정 리스트"]);
   else if (g.lot < C.minExp) m.push(["error", "기준 소비기한 미달"]);
   const used = C.groups.filter((x) => x.prod === g.prod && x.lot === g.lot && !groupDone(x)).reduce((a, x) => a + x.ship, 0);
   if (g.lot && used > lotStock(g.prod, g.lot)) m.push(["error", `로트 재고 초과 (재고 ${lotStock(g.prod, g.lot)}, 배정 합계 ${used})`]);
-  if (g.short > 0) m.push(["warn", `${g.short}박스 납품 불가 → 조정 리스트`]);
+  if (g.short > 0 && g.lot) m.push(["warn", `${g.short}박스 납품 불가 → 조정 리스트`]);
   return m;
 }
 function adjustList() {

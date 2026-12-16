@@ -319,10 +319,11 @@ function show(view) {
   if (view === "consign") window.Consign?.show();
   if (view === "order") window.Order?.show();
   if (view === "coupang") window.Coupang?.show();
+  if (view === "kurly") window.Kurly?.show();
   if (view !== "login") try { window.history.replaceState(null, "", view === "stock" ? location.pathname : "#" + view); } catch { /* 무시 */ }
 }
 /** 주소 끝 #order 처럼 화면을 지정해 열기 (업무관리 메뉴 바로가기용) */
-const startView = () => { const v = location.hash.slice(1); return ["stock", "upload", "history", "consign", "order", "coupang", "products"].includes(v) ? v : "stock"; };
+const startView = () => { const v = location.hash.slice(1); return ["stock", "upload", "history", "consign", "order", "coupang", "kurly", "products"].includes(v) ? v : "stock"; };
 
 /* ---------- 재고현황 ---------- */
 function renderStock() {
@@ -677,5 +678,7 @@ window.Consign?.install({
 window.Order?.install({ getApi: () => api, state, toast, esc, fmt, todayStr, status, downloadXlsx });
 // 쿠팡 출고 모듈(coupang.js) 연결
 window.Coupang?.install({ getApi: () => api, state, refresh, toast, esc, fmt, todayStr, sha256 });
+// 컬리 출고 모듈(kurly.js) 연결
+window.Kurly?.install({ getApi: () => api, state, refresh, toast, esc, fmt, todayStr, sha256 });
 boot().catch((e) => toast(e.message, true));
 })();

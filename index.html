@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>소비기한 재고관리</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
-  <link rel="stylesheet" href="styles.css?v=20261216a" />
+  <link rel="stylesheet" href="styles.css?v=20261216b" />
 </head>
 <body>
   <header class="topbar">
@@ -23,6 +23,7 @@
       <button data-view="consign">로컬푸드 위탁</button>
       <button data-view="order">발주 · 생산요청</button>
       <button data-view="coupang">쿠팡 출고</button>
+      <button data-view="kurly">컬리 출고</button>
       <button data-view="products">상품 마스터</button>
     </nav>
     <button class="btn sm ghost" id="btnGuide">사용 방법</button>
@@ -193,6 +194,11 @@
       <div id="coupangRoot"><div class="card empty">불러오는 중…</div></div>
     </section>
 
+    <!-- 컬리 출고 (kurly.js) -->
+    <section id="view-kurly" class="view hidden">
+      <div id="kurlyRoot"><div class="card empty">불러오는 중…</div></div>
+    </section>
+
     <!-- 상품 -->
     <section id="view-products" class="view hidden">
       <div class="card">
@@ -212,12 +218,13 @@
   <div id="toast" class="toast hidden"></div>
 
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
-  <script src="config.js?v=20261216a"></script>
-  <script src="data/seed.js?v=20261216a"></script>
-  <script src="data/catalog.js?v=20261216a"></script>
-  <script src="consign.js?v=20261216a"></script>
-  <script src="order.js?v=20261216a"></script>
-  <script src="coupang.js?v=20261216a"></script>
-  <script src="app.js?v=20261216a"></script>
+  <script src="config.js?v=20261216b"></script>
+  <script src="data/seed.js?v=20261216b"></script>
+  <script src="data/catalog.js?v=20261216b"></script>
+  <script src="consign.js?v=20261216b"></script>
+  <script src="order.js?v=20261216b"></script>
+  <script src="coupang.js?v=20261216b"></script>
+  <script src="kurly.js?v=20261216b"></script>
+  <script src="app.js?v=20261216b"></script>
 </body>
 </html>
