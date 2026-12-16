@@ -358,3 +358,25 @@ table.grid { width: 100%; border-collapse: collapse; font-size: 14px; }
   body.print-po .po-items { font-size: 14px; }
   body.print-po .po-items th { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
+
+/* ---------- 쿠팡 출고 (coupang.js) ---------- */
+.cp-steps { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
+.cp-step { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 8px 16px 8px 8px; font: inherit; font-weight: 700; color: var(--muted); cursor: pointer; }
+.cp-step b { width: 24px; height: 24px; border-radius: 50%; background: var(--bg); display: inline-flex; align-items: center; justify-content: center; font-size: 13px; }
+.cp-step.on { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+.cp-step.on b { background: var(--accent); color: #fff; }
+.cp-step.dis { opacity: .45; cursor: default; }
+.cp-alert { border-radius: 10px; padding: 10px 14px; margin: 10px 0; font-size: 14px; font-weight: 600; }
+.cp-alert.warn { background: var(--amber-soft); color: var(--amber); }
+.cp-alert.error { background: var(--red-soft); color: var(--red); }
+.cp-centers { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; }
+.cp-center { border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; background: var(--surface); }
+.cp-center select, .cp-center input, #coupangRoot td select, #coupangRoot td input { font: inherit; font-size: 14px; padding: 5px 8px; border: 1px solid var(--line-strong); border-radius: 8px; background: #fff; }
+.cp-pal { font-size: 14px; padding: 4px 0; border-top: 1px dashed var(--line); }
+.cp-dl { display: flex; flex-wrap: wrap; gap: 8px; }
+.cp-modal { position: fixed; inset: 0; background: rgba(20,26,23,.45); z-index: 50; display: flex; align-items: flex-start; justify-content: center; padding: 5vh 16px; overflow: auto; }
+.cp-modal-in { width: min(820px, 100%); }
+.cp-form { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; margin-bottom: 14px; }
+.cp-form label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: var(--muted); }
+.cp-form input, .cp-modal td input { font: inherit; font-size: 14px; padding: 6px 8px; border: 1px solid var(--line-strong); border-radius: 8px; }
+#coupangRoot .row.gap label input { font: inherit; padding: 4px 6px; border: 1px solid var(--line-strong); border-radius: 8px; }
